@@ -26,10 +26,10 @@
 			role="img"
 			aria-labelledby="map-title"
 		>
-			<title id="map-title"
-				>A world map on a cork board with a pin in each of {data.dots.length} places where the photographs
-				were made</title
-			>
+			<title id="map-title">
+				A world map on a cork board with a pin in each of {data.dots.length} places where the photographs
+				were made
+			</title>
 			<defs>
 				<filter id="cork-grain" x="0" y="0" width="100%" height="100%">
 					<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" />
@@ -62,8 +62,10 @@
 						x={dot.anchor === 'end' ? dot.x - dot.r - 6 : dot.x + dot.r + 6}
 						y={dot.y + 4}
 						text-anchor={dot.anchor}
-						aria-hidden="true">{dot.city}</text
+						aria-hidden="true"
 					>
+						{dot.city}
+					</text>
 				{/if}
 			{/each}
 		</svg>

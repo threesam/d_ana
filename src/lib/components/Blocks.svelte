@@ -39,7 +39,7 @@
 			: `, ${where(figure)}`}{figure.image.video === null ? '' : ', video'}
 	</p>
 	{#if figure.lead}
-		{@const others = unnamed(figure.piece.people, figure.piece.text)}
+		{const others = $derived(unnamed(figure.piece.people, figure.piece.text))}
 		{#if figure.piece.text}
 			{@render words(figure.piece.text)}
 		{/if}
