@@ -41,9 +41,9 @@
 	{#if data.index.themes.length > 0}
 		<nav aria-label="All themes">
 			{#each data.index.themes as theme (theme.handle)}
-				<a href="/theme/{theme.handle}" aria-current={here(`/theme/${theme.handle}`)}
-					>{theme.title}</a
-				>
+				<a href="/theme/{theme.handle}" aria-current={here(`/theme/${theme.handle}`)}>
+					{theme.title}
+				</a>
 			{/each}
 		</nav>
 	{/if}
