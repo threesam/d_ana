@@ -2,13 +2,27 @@
 	import Head from '#lib/components/Head.svelte'
 	import Photo from '#lib/components/Photo.svelte'
 	import { sizes } from '#lib/content/image.ts'
+	import { SITE } from '#lib/content/index.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 
 	const from = $derived(data.years.at(-1)?.year)
 	const to = $derived(data.years[0]?.year)
+
+	// the name search engines print above a result, in place of the bare address
+	const website = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		name: 'd-ana',
+		url: `${SITE}/`
+	})
 </script>
+
+<svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- constants only, no visitor or CMS text -->
+	{@html `<script type="application/ld+json">${website}<` + '/script>'}
+</svelte:head>
 
 <Head
 	title="d-ana"
