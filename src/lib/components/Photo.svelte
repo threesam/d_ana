@@ -20,7 +20,7 @@
 </script>
 
 <!-- `lone`: a photograph on its own is the box the layouts size and place (`.photo`); under a
-     video the box is the frame around the two of them. -->
+     video the box is the frame around the two of them, and the video says what is in it. -->
 {#snippet still(lone: boolean)}
 	<img
 		class={[lone && 'photo']}
@@ -29,7 +29,7 @@
 		{sizes}
 		width={image.width}
 		height={image.height}
-		alt={decorative ? '' : image.alt}
+		alt={decorative || !lone ? '' : image.alt}
 		loading="lazy"
 		decoding="async"
 		style:background-color={image.tone}
@@ -44,7 +44,7 @@
 	<div class="photo plays" style:background-color={image.tone} style:--ratio={ratio}>
 		{@render still(false)}
 		<video
-			aria-label="Video. Press Enter to stop or start it"
+			aria-label="Video. {image.alt} Press Enter to stop or start it"
 			preload="none"
 			muted
 			loop
